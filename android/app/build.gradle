@@ -7,6 +7,7 @@ apply plugin: "com.facebook.react"
  * By default you don't need to apply any configuration, just uncomment the lines you need.
  */
 react {
+    apply from: "../../node_modules/react-native-vector-icons/fonts.gradle"
     /* Folders */
     //   The root of your project, i.e. where "package.json" lives. Default is '../..'
     // root = file("../../")
@@ -85,23 +86,38 @@ android {
         versionCode 1
         versionName "1.0"
     }
+    compileOptions {
+  sourceCompatibility JavaVersion.VERSION_17   // set to 17 if you have JDK17, otherwise use VERSION_11
+  targetCompatibility JavaVersion.VERSION_17
+}
+
+kotlinOptions {
+  jvmTarget = "17"   // set to "11" if you use JDK11; the jvmTarget must match your JDK
+}
+
+
     signingConfigs {
         debug {
             storeFile file('debug.keystore')
-            storePassword 'android'
-            keyAlias 'androiddebugkey'
-            keyPassword 'android'
+            storePassword 'Yogeshstore123'
+            keyAlias 'seyonkumarankey'
+            keyPassword 'Yogeshstore123'
         }
+          release {
+        storeFile file(MY_STORE_FILE)
+        storePassword MY_STORE_PASSWORD
+        keyAlias MY_STORE_KEY
+        keyPassword MY_STORE_KEY_PASSWORD
+    }
     }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
-            minifyEnabled enableProguardInReleaseBuilds
+              signingConfig signingConfigs.release    // << use the release config, not debug
+            minifyEnabled false                     // set true only if you have proguard rules
+            shrinkResources false
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
