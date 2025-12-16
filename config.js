@@ -27,13 +27,13 @@
 
 // export default { api };
 
-// const isDev =
-//   typeof __DEV__ !== 'undefined'
-//     ? __DEV__
-//     : process.env.NODE_ENV !== 'production';
-const isDev = false;
+const isDev =
+  typeof __DEV__ !== 'undefined'
+    ? __DEV__
+    : process.env.NODE_ENV !== 'production';
+// const isDev = false;
 const DEV_URL = 'http://192.168.29.121:5000';
-const PROD_URL = 'https://api.seyonacademy.com';
+const PROD_URL = 'https://seyonacademy-api.onrender.com';
 
 const BASE_URL = isDev ? DEV_URL : PROD_URL;
 

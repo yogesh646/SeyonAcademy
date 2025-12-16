@@ -55,7 +55,7 @@ export default function Register({ navigation }) {
     const email = emails.trim();
     const password = passwords.trim();
 
-    Alert.alert(`yes`, JSON.stringify(API));
+    Alert.alert(`yes ${JSON.stringify(API)}`, JSON.stringify(API));
     if (!name) {
       setNameError('Name is required.');
       return;
@@ -84,7 +84,7 @@ export default function Register({ navigation }) {
     setPasswordError('');
 
     try {
-      const res = await axios.post(`${api}/auth/signup`, {
+      const res = await API.post(`/api/auth/signup`, {
         name,
         email,
         password,

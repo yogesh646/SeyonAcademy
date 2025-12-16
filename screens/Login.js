@@ -52,7 +52,7 @@ export default function Login({ navigation }) {
     setPasswordError('');
     try {
       // const res = await API.post(`/api/auth/signin`, {
-      const res = await axios.post(`${API_URL}/auth/signin`, {
+      const res = await API.post(`/api/auth/signin`, {
         email,
         password,
       });
